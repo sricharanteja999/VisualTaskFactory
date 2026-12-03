@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Visual Task Factory
 
 **Multimodal Visual Intelligence Benchmarking, Grounded Task Generation & Closed-Loop Computer Vision Platform**
@@ -188,3 +189,6 @@ docker run --rm -e REQUIRE_PYTHON_SUITE=1 visual-task-factory npm run verify
 
 - When `GEMINI_API_KEY` is omitted and `fallbackToLocalPolicy` is **false/omitted**, strict Gemini API endpoints return HTTP `503` and log diagnostics to `api_error_logs` rather than fabricating Gemini model outputs.
 - When **Auto RL Policy Fallback** is enabled (or `local-rl-visual-policy-v1` / `custom-cv-trained-v1` is selected), inference uses deterministic pure-visual SVG/pixel CV perception, locally hosted COCO-SSD weights, and Q-learning policy selection, labeling results transparently as `local_rl_policy` or `local_rl_fallback`.
+=======
+# VusualTaskFactory
+>>>>>>> 0755e808e32ded9aa817ab6d12671a90b27d167c
