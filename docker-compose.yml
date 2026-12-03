@@ -1,0 +1,15 @@
+services:
+  visual-task-factory:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - VTF_DB_PATH=/app/data/vtf.db
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    restart: unless-stopped

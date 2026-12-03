@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=66.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vtf"
+version = "3.0.0"
+description = "Visual Task Factory: Research-grade deterministic multimodal visual reasoning benchmark"
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.0",
+  "pillow>=10.0",
+  "numpy>=1.26",
+  "fastapi>=0.110",
+  "uvicorn>=0.27",
+  "opencv-python-headless>=4.9",
+  "pytesseract>=0.3.10",
+  "scipy>=1.12",
+  "statsmodels>=0.14",
+  "typer>=0.12",
+  "google-genai>=1.0",
+  "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["vtf/tests"]
+pythonpath = ["."]

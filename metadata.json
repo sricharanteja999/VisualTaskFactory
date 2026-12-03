@@ -1,0 +1,6 @@
+{
+  "name": "Visual Task Factory",
+  "description": "Visual benchmarking and computer vision studio for synthetic task generation, independent ground-truth verification, offline object detection, and model evaluation.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

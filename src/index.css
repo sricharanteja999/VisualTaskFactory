@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #08090D;
+    color: #F5F7FA;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Precision calibration grid backdrop */
+.bg-calibration-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-calibration-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(8, 9, 13, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(8, 9, 13, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #08090D;
+}
+::-webkit-scrollbar-thumb {
+  background: #232736;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #353B52;
+}
+
+/* Compositor-only section-to-section & step transitions */
+@keyframes vtfSectionArrivalSweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-35%, 0, 0) scaleX(0.75);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(135%, 0, 0) scaleX(1.1);
+  }
+}
+
+@keyframes vtfStepEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(10px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes vtfGuideEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.vtf-section-stage {
+  position: relative;
+  will-change: transform, opacity;
+  transition:
+    opacity 480ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vtf-section-stage[data-visible="false"] {
+  opacity: 0.72;
+  transform: translate3d(0, 16px, 0);
+}
+
+.vtf-section-stage[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.vtf-section-sweep {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  overflow: hidden;
+  z-index: 20;
+}
+
+.vtf-section-sweep::after {
+  content: "";
+  display: block;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #22D3EE, #8B5CF6, transparent);
+  animation: vtfSectionArrivalSweep 750ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-step-enter {
+  animation: vtfStepEnter 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-guide-enter {
+  animation: vtfGuideEnter 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
